@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freezer Inventory</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="wrap">
+    <h1>Freezer Inventory</h1>
+    <p class="sub">Track what’s in your freezer/fridge: add items, update amounts, edit names, and remove.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Add item</h2>
+
+      <form id="addForm" class="form">
+        <div class="field">
+          <label for="name">Food name</label>
+          <input id="name" type="text" placeholder="e.g. Rice" maxlength="60" required />
+        </div>
+
+        <div class="field">
+          <label for="qty">Amount</label>
+          <input id="qty" type="number" min="0" step="1" placeholder="e.g. 3" required />
+        </div>
+
+        <div class="field">
+          <label for="unit">Unit (optional)</label>
+          <input id="unit" type="text" placeholder="e.g. packs, bags, boxes" maxlength="20" />
+        </div>
+
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Search</label>
+          <input id="search" type="text" placeholder="Type to filter…" />
+        </div>
+
+        <div class="field">
+          <label for="sort">Sort</label>
+          <select id="sort">
+            <option value="name-asc" selected>Name (A→Z)</option>
+            <option value="name-desc">Name (Z→A)</option>
+            <option value="qty-desc">Amount (high→low)</option>
+            <option value="qty-asc">Amount (low→high)</option>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+          </select>
+        </div>
+
+        <button id="clearAll" class="btn danger" type="button" title="Deletes all items">Clear all</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="listHead">
+        <h2>Items</h2>
+        <p id="count" class="muted">0 items</p>
+      </div>
+
+      <div id="empty" class="empty">
+        <p>No items yet. Add something like <strong>Rice</strong> (packs) or <strong>Beans</strong> (cans).</p>
+      </div>
+
+      <ul id="list" class="list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    Made by <strong>Daniel Louis</strong>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
